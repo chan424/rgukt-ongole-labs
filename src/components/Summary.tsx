@@ -4,7 +4,7 @@ import { Link as RouterLink } from 'react-router-dom';
 import { round2 } from '../lib/examStatus';
 import { effectiveMarks } from '../lib/grading';
 import { TYPE_LABEL, type Answer, type Exam, type GradeResult, type Question } from '../lib/types';
-import { C, FONT_DISPLAY } from '../theme';
+import { C, FONT_DISPLAY, TYPE_CHIP } from '../theme';
 import ResultPanel from './ResultPanel';
 
 export default function Summary({ exam, questions, answers, results, auto, demo }: { exam: Exam; questions: Question[]; answers: Map<string, Answer>; results: Map<string, GradeResult>; auto?: boolean; demo?: boolean }) {
@@ -15,11 +15,11 @@ export default function Summary({ exam, questions, answers, results, auto, demo 
   return (
     <Box sx={{ maxWidth: 960, mx: 'auto' }}>
       <Card sx={{ borderRadius: 5, mb: 3, overflow: 'hidden' }}>
-        <Box sx={{ height: 5, background: `linear-gradient(90deg, ${C.maroonDeep}, ${C.maroon} 60%, ${C.ochre})` }} />
+        <Box sx={{ height: 5, background: `linear-gradient(90deg, ${C.blueDeep}, ${C.blue} 60%, ${C.accent})` }} />
         <CardContent sx={{ p: { xs: 3, md: 4.5 } }}>
           <Stack direction={{ xs: 'column', md: 'row' }} spacing={3} alignItems={{ md: 'center' }} justifyContent="space-between">
             <Box>
-              <Stack direction="row" spacing={1} alignItems="center"><EmojiEventsOutlinedIcon sx={{ color: C.ochre }} /><Typography variant="overline" sx={{ color: C.ochre }}>{auto ? 'Time up · auto-submitted' : 'Exam submitted'}</Typography></Stack>
+              <Stack direction="row" spacing={1} alignItems="center"><EmojiEventsOutlinedIcon sx={{ color: C.accent }} /><Typography variant="overline" sx={{ color: C.accent }}>{auto ? 'Time up · auto-submitted' : 'Exam submitted'}</Typography></Stack>
               <Typography sx={{ fontFamily: FONT_DISPLAY, fontSize: { xs: '2rem', md: '2.5rem' }, fontWeight: 600, lineHeight: 1.1 }}>{exam.subject}</Typography>
               <Typography sx={{ color: C.inkSoft }}>{exam.lab} · {exam.section || 'All sections'}</Typography>
             </Box>
@@ -42,13 +42,13 @@ export default function Summary({ exam, questions, answers, results, auto, demo 
           <Card key={q.id}>
             <CardContent sx={{ p: { xs: 2, md: 3 } }}>
               <Stack direction="row" spacing={1} sx={{ mb: 1 }}>
-                <Chip size="small" label={`Q${i + 1}`} sx={{ bgcolor: C.paper }} />
-                <Chip size="small" label={TYPE_LABEL[q.type]} sx={{ bgcolor: C.maroonTint, color: C.maroon }} />
+                <Chip size="small" label={`Q${i + 1}`} sx={{ bgcolor: C.canvas }} />
+                <Chip size="small" label={TYPE_LABEL[q.type]} sx={{ bgcolor: TYPE_CHIP[q.type].bg, color: TYPE_CHIP[q.type].fg }} />
               </Stack>
               <Typography sx={{ fontFamily: FONT_DISPLAY, fontSize: '1.15rem', whiteSpace: 'pre-wrap' }}>{q.prompt}</Typography>
               {answers.has(q.id)
                 ? <ResultPanel type={q.type} max={q.marks} result={results.get(q.id)} local={answers.get(q.id)?.localAnalysis} pending={!results.has(q.id)} />
-                : <Typography sx={{ mt: 1.5, color: C.terracotta, fontWeight: 600 }}>Not answered · 0 / {q.marks}</Typography>}
+                : <Typography sx={{ mt: 1.5, color: C.red, fontWeight: 600 }}>Not answered · 0 / {q.marks}</Typography>}
             </CardContent>
           </Card>
         ))}

@@ -20,9 +20,9 @@ import QuestionDialog, { blankQuestion } from '../components/QuestionDialog';
 import McqImportDialog from '../components/McqImportDialog';
 import { EmptyState, StatusChip } from '../components/ui';
 import { useNotify } from '../components/Notify';
-import { C, FONT_DISPLAY, FONT_MONO } from '../theme';
+import { C, FONT_DISPLAY, FONT_MONO, TYPE_CHIP } from '../theme';
 
-const TYPE_COLOR: Record<QuestionType, string> = { mcq: C.slate, code: C.maroon, theory: C.ochre, viva: C.terracotta };
+const TYPE_COLOR: Record<QuestionType, string> = { mcq: C.accent, code: C.ink, theory: C.amberDeep, viva: C.purple };
 
 export default function ExamEditor() {
   const { id = '' } = useParams();
@@ -122,7 +122,7 @@ export default function ExamEditor() {
         </Stack>
       </Stack>
 
-      <Tabs value={tab} onChange={(_, v) => setSp(v === 'details' ? { tab: 'details' } : {})} sx={{ mb: 2.5, borderBottom: `1px solid ${C.stone}` }}>
+      <Tabs value={tab} onChange={(_, v) => setSp(v === 'details' ? { tab: 'details' } : {})} sx={{ mb: 2.5, borderBottom: `1px solid ${C.hairline}` }}>
         <Tab value="questions" label={`Questions (${qs.length})`} />
         <Tab value="details" label="Exam details" />
       </Tabs>
@@ -138,7 +138,7 @@ export default function ExamEditor() {
             <Button variant="contained" startIcon={<AddRoundedIcon />} onClick={(e) => setAddMenu(e.currentTarget)}>Add question</Button>
             <Button variant="outlined" startIcon={<UploadFileRoundedIcon />} onClick={() => setImportOpen(true)} sx={{ bgcolor: '#fff' }}>Import MCQs from Excel</Button>
           </Stack>
-          <Alert severity="info" sx={{ mb: 2, bgcolor: '#fff', border: `1px solid ${C.stone}`, color: C.inkSoft }}>
+          <Alert severity="info" sx={{ mb: 2, bgcolor: '#fff', border: `1px solid ${C.hairline}`, color: C.inkSoft }}>
             Answer keys, rubrics and model answers are stored separately in a protected collection — students can never read them, even with browser developer tools.
           </Alert>
           {!qs.length ? (
@@ -152,10 +152,10 @@ export default function ExamEditor() {
                       <Box sx={{ width: 34, height: 34, borderRadius: 2, bgcolor: TYPE_COLOR[q.type], color: '#fff', display: 'grid', placeItems: 'center', fontWeight: 800, flexShrink: 0 }}>{i + 1}</Box>
                       <Box sx={{ flex: 1, minWidth: 0 }}>
                         <Stack direction="row" spacing={0.75} sx={{ mb: 0.5 }} flexWrap="wrap" useFlexGap>
-                          <Chip size="small" label={TYPE_LABEL[q.type]} sx={{ bgcolor: C.paper }} />
-                          <Chip size="small" label={`${q.marks} mark${q.marks === 1 ? '' : 's'}`} sx={{ bgcolor: C.ochreTint, color: '#7A5218' }} />
+                          <Chip size="small" label={TYPE_LABEL[q.type]} sx={{ bgcolor: TYPE_CHIP[q.type].bg, color: TYPE_CHIP[q.type].fg }} />
+                          <Chip size="small" label={`${q.marks} mark${q.marks === 1 ? '' : 's'}`} sx={{ bgcolor: C.accentTint, color: C.accentInk }} />
                           {q.type === 'code' && <Chip size="small" label={LANGUAGES.find((l) => l.value === q.language)?.label} sx={{ fontFamily: FONT_MONO, bgcolor: C.code, color: C.codeText }} />}
-                          {q.type === 'viva' && <Chip size="small" label={`${q.maxSeconds || 120}s recording`} sx={{ bgcolor: C.terracottaTint, color: C.terracotta }} />}
+                          {q.type === 'viva' && <Chip size="small" label={`${q.maxSeconds || 120}s recording`} sx={{ bgcolor: C.redTint, color: C.red }} />}
                         </Stack>
                         <Typography sx={{ whiteSpace: 'pre-wrap', fontWeight: 500 }}>{q.prompt}</Typography>
                         {q.type === 'mcq' && (
@@ -169,7 +169,7 @@ export default function ExamEditor() {
                         <Tooltip title="Move up"><span><IconButton size="small" disabled={i === 0} onClick={() => move(i, -1)}><ArrowUpwardRoundedIcon fontSize="small" /></IconButton></span></Tooltip>
                         <Tooltip title="Move down"><span><IconButton size="small" disabled={i === qs.length - 1} onClick={() => move(i, 1)}><ArrowDownwardRoundedIcon fontSize="small" /></IconButton></span></Tooltip>
                         <Tooltip title="Edit"><IconButton size="small" onClick={() => setEditing(q)}><EditOutlinedIcon fontSize="small" /></IconButton></Tooltip>
-                        <Tooltip title="Delete"><IconButton size="small" onClick={() => remove(q)} sx={{ color: C.terracotta }}><DeleteOutlineRoundedIcon fontSize="small" /></IconButton></Tooltip>
+                        <Tooltip title="Delete"><IconButton size="small" onClick={() => remove(q)} sx={{ color: C.red }}><DeleteOutlineRoundedIcon fontSize="small" /></IconButton></Tooltip>
                       </Stack>
                     </Stack>
                   </CardContent>

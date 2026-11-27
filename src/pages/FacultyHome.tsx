@@ -71,7 +71,7 @@ export default function FacultyHome() {
         <Grid size={{ xs: 6, md: 3 }}><Stat label="Lab exams" value={stats.total} /></Grid>
         <Grid size={{ xs: 6, md: 3 }}><Stat label="Live now" value={stats.live} accent={C.green} /></Grid>
         <Grid size={{ xs: 6, md: 3 }}><Stat label="Drafts" value={stats.drafts} accent={C.slate} /></Grid>
-        <Grid size={{ xs: 6, md: 3 }}><Stat label="Questions" value={stats.questions} accent={C.ochre} /></Grid>
+        <Grid size={{ xs: 6, md: 3 }}><Stat label="Questions" value={stats.questions} accent={C.accent} /></Grid>
       </Grid>
 
       <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1.5 }}>
@@ -94,7 +94,7 @@ export default function FacultyHome() {
                       <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 0.5 }}>
                         <StatusChip state={liveState(e)} />
                         {e.section && <Typography sx={{ fontSize: '0.8rem', color: C.inkMuted, fontWeight: 600 }}>{e.section}</Typography>}
-                        {!mine && <Typography sx={{ fontSize: '0.8rem', color: C.ochre, fontWeight: 700 }}>· by {e.createdByName}</Typography>}
+                        {!mine && <Typography sx={{ fontSize: '0.8rem', color: C.accent, fontWeight: 700 }}>· by {e.createdByName}</Typography>}
                       </Stack>
                       <Typography sx={{ fontFamily: FONT_DISPLAY, fontWeight: 600, fontSize: '1.3rem' }} noWrap>{e.subject} <Box component="span" sx={{ color: C.inkSoft, fontWeight: 500 }}>· {e.lab}</Box></Typography>
                       <Typography sx={{ fontSize: '0.85rem', color: C.inkSoft }}>{e.durationMinutes} min · {mixText(e.mix)} · {e.totalMarks} marks</Typography>
@@ -117,7 +117,7 @@ export default function FacultyHome() {
         {menu && menu.e.status === 'published' && <MenuItem onClick={() => { void setStatus(menu.e, 'closed'); setMenu(null); }}>Close exam</MenuItem>}
         {menu && menu.e.status !== 'draft' && <MenuItem onClick={() => { void setStatus(menu.e, 'draft'); setMenu(null); }}>Move to drafts (hide)</MenuItem>}
         {menu && <MenuItem onClick={() => { nav(`/faculty/exam/${menu.e.id}?tab=details`); setMenu(null); }}>Edit details</MenuItem>}
-        {menu && <MenuItem sx={{ color: C.terracotta }} onClick={() => { setDel(menu.e); setMenu(null); }}>Delete exam…</MenuItem>}
+        {menu && <MenuItem sx={{ color: C.red }} onClick={() => { setDel(menu.e); setMenu(null); }}>Delete exam…</MenuItem>}
       </Menu>
 
       <Dialog open={open} onClose={() => setOpen(false)} maxWidth="md" fullWidth>

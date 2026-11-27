@@ -40,7 +40,7 @@ export default function MyAttemptsPage() {
                       <Typography sx={{ fontFamily: FONT_DISPLAY, fontSize: '1.3rem', fontWeight: 600 }}>{e?.subject || 'Lab exam'} <Box component="span" sx={{ color: C.inkSoft, fontWeight: 500 }}>· {e?.lab || ''}</Box></Typography>
                       <Typography sx={{ fontSize: '0.85rem', color: C.inkSoft }}>Started {s.startedAt?.toDate().toLocaleString('en-IN')} {e ? `· by ${e.createdByName}` : ''}</Typography>
                     </Box>
-                    <Chip label={s.status === 'submitted' ? 'Submitted' : 'In progress'} sx={{ bgcolor: s.status === 'submitted' ? C.greenTint : C.amberTint, color: s.status === 'submitted' ? C.green : '#8A5A12' }} />
+                    <Chip label={s.status === 'submitted' ? 'Submitted' : 'In progress'} sx={{ bgcolor: s.status === 'submitted' ? C.greenTint : C.amberTint, color: s.status === 'submitted' ? C.green : C.amberInk }} />
                     <Typography sx={{ fontFamily: FONT_DISPLAY, fontSize: '1.6rem', fontWeight: 600, minWidth: 110, textAlign: 'right' }}>{s.totalScore ?? '—'}<Box component="span" sx={{ fontSize: '1rem', color: C.inkMuted }}> / {e?.totalMarks ?? s.maxScore ?? '—'}</Box></Typography>
                     <Button variant={s.status === 'submitted' ? 'outlined' : 'contained'} component={RouterLink} to={`/exam/${s.examId}`}>{s.status === 'submitted' ? 'View' : 'Resume'}</Button>
                   </Stack>

@@ -24,14 +24,14 @@ const fmtDate = (ms: number) => new Date(ms).toLocaleString('en-IN', { day: 'num
 function HeroSpecimen() {
   return (
     <Box sx={{ position: 'relative', display: { xs: 'none', md: 'block' } }}>
-      <Box sx={{ position: 'absolute', inset: '18px -14px -14px 18px', borderRadius: 5, bgcolor: C.ochreTint, border: `1px solid ${C.stone}` }} />
-      <Card sx={{ position: 'relative', borderRadius: 5, overflow: 'hidden', boxShadow: '0 30px 60px -35px rgba(94,22,32,.45)' }}>
+      <Box sx={{ position: 'absolute', inset: '18px -14px -14px 18px', borderRadius: 5, bgcolor: C.accentTint, border: `1px solid ${C.hairline}` }} />
+      <Card sx={{ position: 'relative', borderRadius: 5, overflow: 'hidden', boxShadow: '0 30px 60px -35px rgba(0,0,0,.16)' }}>
         <Box sx={{ bgcolor: C.code, color: C.codeText, fontFamily: FONT_MONO, fontSize: 12.5, lineHeight: '20px', p: 2.25, whiteSpace: 'pre' }}>
-          <Box component="span" sx={{ color: '#A99E90' }}>{'// Q3 · Factorial using a loop · 8 marks\n'}</Box>
-          <Box component="span" sx={{ color: '#D7A55A' }}>#include</Box>{' <stdio.h>\n\n'}
-          <Box component="span" sx={{ color: '#E58F7B' }}>int</Box>{' main() {\n    '}
-          <Box component="span" sx={{ color: '#E58F7B' }}>int</Box>{' n, i, f = 1;\n    scanf("%d", &n);\n    '}
-          <Box component="span" sx={{ color: '#D7A55A' }}>for</Box>{' (i = 1; i <= n; i++) f *= i;\n    printf("%d", f);\n}'}
+          <Box component="span" sx={{ color: '#8E8E93' }}>{'// Q3 · Factorial using a loop · 8 marks\n'}</Box>
+          <Box component="span" sx={{ color: '#FF7AB2' }}>#include</Box>{' <stdio.h>\n\n'}
+          <Box component="span" sx={{ color: '#5DD8FF' }}>int</Box>{' main() {\n    '}
+          <Box component="span" sx={{ color: '#5DD8FF' }}>int</Box>{' n, i, f = 1;\n    scanf("%d", &n);\n    '}
+          <Box component="span" sx={{ color: '#FF7AB2' }}>for</Box>{' (i = 1; i <= n; i++) f *= i;\n    printf("%d", f);\n}'}
         </Box>
         <CardContent sx={{ p: 2.5 }}>
           <Stack direction="row" spacing={2.5} alignItems="center">
@@ -53,24 +53,24 @@ function ExamCard({ e, demo, onAttempt }: { e: Exam; demo: boolean; onAttempt: (
   const st = liveState(e);
   return (
     <Card sx={{ height: '100%', display: 'flex', flexDirection: 'column', transition: 'transform .18s, box-shadow .18s, border-color .18s',
-      '&:hover': { transform: 'translateY(-2px)', borderColor: C.stoneDark, boxShadow: '0 18px 36px -28px rgba(31,27,24,.45)' } }}>
-      <Box sx={{ height: 3, bgcolor: st === 'live' ? C.maroon : st === 'scheduled' ? C.ochre : C.stoneDark }} />
+      '&:hover': { transform: 'translateY(-2px)', borderColor: C.hairlineStrong, boxShadow: '0 18px 36px -28px rgba(0,0,0,.18)' } }}>
+      <Box sx={{ height: 3, bgcolor: st === 'live' ? C.blue : st === 'scheduled' ? C.accent : C.hairlineStrong }} />
       <CardContent sx={{ p: 2.5, flex: 1, display: 'flex', flexDirection: 'column' }}>
         <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1.5 }}>
           <StatusChip state={st} />
           <Stack direction="row" spacing={0.75}>
             {demo && <Chip size="small" label="Demo" sx={{ bgcolor: C.slateTint, color: C.slate }} />}
-            {e.section && <Chip size="small" label={e.section} variant="outlined" sx={{ borderColor: C.stone, color: C.inkSoft }} />}
+            {e.section && <Chip size="small" label={e.section} variant="outlined" sx={{ borderColor: C.hairline, color: C.inkSoft }} />}
           </Stack>
         </Stack>
         <Typography sx={{ fontFamily: FONT_DISPLAY, fontWeight: 600, fontSize: '1.45rem', lineHeight: 1.2 }}>{e.subject}</Typography>
         <Typography sx={{ color: C.inkSoft, fontWeight: 600, mt: 0.25 }}>{e.lab}</Typography>
         <Typography sx={{ fontSize: '0.85rem', color: C.inkMuted, mt: 0.5 }}>Created by <Box component="span" sx={{ color: C.ink, fontWeight: 600 }}>{e.createdByName || e.createdByEmail}</Box></Typography>
 
-        <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 1.25, mt: 2, p: 1.5, borderRadius: 2, bgcolor: '#FBF9F5', border: `1px solid ${C.stone}` }}>
-          <Stack direction="row" spacing={1} alignItems="center"><ScheduleRoundedIcon sx={{ fontSize: 18, color: C.ochre }} /><Typography sx={{ fontSize: '0.85rem' }}><b>{e.durationMinutes}</b> min</Typography></Stack>
-          <Stack direction="row" spacing={1} alignItems="center"><WorkspacePremiumOutlinedIcon sx={{ fontSize: 18, color: C.ochre }} /><Typography sx={{ fontSize: '0.85rem' }}><b>{e.totalMarks}</b> marks</Typography></Stack>
-          <Stack direction="row" spacing={1} alignItems="flex-start" sx={{ gridColumn: '1 / -1' }}><QuizOutlinedIcon sx={{ fontSize: 18, color: C.ochre, mt: '1px' }} /><Typography sx={{ fontSize: '0.85rem' }}>{mixText(e.mix)}</Typography></Stack>
+        <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 1.25, mt: 2, p: 1.5, borderRadius: 2, bgcolor: C.surfaceAlt, border: `1px solid ${C.hairline}` }}>
+          <Stack direction="row" spacing={1} alignItems="center"><ScheduleRoundedIcon sx={{ fontSize: 18, color: C.accent }} /><Typography sx={{ fontSize: '0.85rem' }}><b>{e.durationMinutes}</b> min</Typography></Stack>
+          <Stack direction="row" spacing={1} alignItems="center"><WorkspacePremiumOutlinedIcon sx={{ fontSize: 18, color: C.accent }} /><Typography sx={{ fontSize: '0.85rem' }}><b>{e.totalMarks}</b> marks</Typography></Stack>
+          <Stack direction="row" spacing={1} alignItems="flex-start" sx={{ gridColumn: '1 / -1' }}><QuizOutlinedIcon sx={{ fontSize: 18, color: C.accent, mt: '1px' }} /><Typography sx={{ fontSize: '0.85rem' }}>{mixText(e.mix)}</Typography></Stack>
         </Box>
         {(e.startAt || e.endAt) && (
           <Typography sx={{ fontSize: '0.78rem', color: C.inkSoft, mt: 1.25 }}>
@@ -78,7 +78,7 @@ function ExamCard({ e, demo, onAttempt }: { e: Exam; demo: boolean; onAttempt: (
           </Typography>
         )}
         {e.manualUrl && (
-          <Button size="small" href={e.manualUrl} target="_blank" rel="noopener noreferrer" startIcon={<MenuBookRoundedIcon />} sx={{ alignSelf: 'flex-start', mt: 1, px: 0.5, color: C.maroon }}>Lab manual</Button>
+          <Button size="small" href={e.manualUrl} target="_blank" rel="noopener noreferrer" startIcon={<MenuBookRoundedIcon />} sx={{ alignSelf: 'flex-start', mt: 1, px: 0.5, color: C.blue }}>Lab manual</Button>
         )}
         <Box sx={{ flex: 1 }} />
         <Button fullWidth variant={st === 'live' ? 'contained' : 'outlined'} disabled={st !== 'live'} endIcon={st === 'live' ? <ArrowForwardRoundedIcon /> : undefined} onClick={() => onAttempt(e)} sx={{ mt: 2.25, py: 1 }}>
@@ -127,9 +127,9 @@ export default function LandingPage({ requireSignIn }: { requireSignIn: (after: 
     <Box>
       <Grid container spacing={{ xs: 3, md: 6 }} alignItems="center" sx={{ mb: { xs: 4, md: 7 } }}>
         <Grid size={{ xs: 12, md: 7 }}>
-          <Typography variant="overline" sx={{ color: C.ochre }}>Department of Computer Science &amp; Engineering · RGUKT Ongole</Typography>
-          <Typography variant="h1" sx={{ fontSize: { xs: '2.4rem', sm: '3.1rem', md: '3.7rem' }, lineHeight: 1.04, mt: 1 }}>
-            Lab exams &amp; viva,<br /><Box component="span" sx={{ color: C.maroon, fontStyle: 'italic' }}>marked the moment</Box> you submit.
+          <Typography variant="overline" sx={{ color: C.accent }}>Department of Computer Science &amp; Engineering · RGUKT Ongole</Typography>
+          <Typography variant="h1" sx={{ fontSize: { xs: '2.4rem', sm: '3.1rem', md: '3.7rem' }, lineHeight: 1.05, mt: 1, fontWeight: 700, letterSpacing: '-0.04em' }}>
+            Lab exams &amp; viva,<br /><Box component="span" sx={{ background: `linear-gradient(90deg, ${C.blue} 0%, ${C.accent} 45%, ${C.purple} 100%)`, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }}>marked the moment</Box> you submit.
           </Typography>
           <Typography sx={{ fontSize: { xs: '1rem', md: '1.13rem' }, color: C.inkSoft, mt: 2.5, maxWidth: 600, lineHeight: 1.65 }}>
             MCQs, programs written in the browser, theory answers and recorded viva — each evaluated instantly. Programs are checked for syntax and run-readiness and
@@ -161,13 +161,13 @@ export default function LandingPage({ requireSignIn }: { requireSignIn: (after: 
       <Box id="exams" sx={{ scrollMarginTop: 24 }}>
         <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} justifyContent="space-between" alignItems={{ md: 'flex-end' }} sx={{ mb: 2.5 }}>
           <Box>
-            <Typography variant="overline" sx={{ color: C.ochre }}>Open to view · sign in to attempt</Typography>
+            <Typography variant="overline" sx={{ color: C.accent }}>Open to view · sign in to attempt</Typography>
             <Typography variant="h3" sx={{ fontSize: { xs: '1.8rem', md: '2.2rem' } }}>Lab exams</Typography>
           </Box>
           <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ minWidth: { md: 560 } }}>
             <TextField placeholder="Search subject, lab, faculty or section" value={q} onChange={(e) => setQ(e.target.value)}
               slotProps={{ input: { startAdornment: <InputAdornment position="start"><SearchRoundedIcon sx={{ color: C.inkMuted }} /></InputAdornment> } }} />
-            <ToggleButtonGroup exclusive size="small" value={filter} onChange={(_, v) => v && setFilter(v)} sx={{ bgcolor: '#fff', '& .MuiToggleButton-root': { textTransform: 'none', fontWeight: 700, px: 1.75, borderColor: C.stoneDark }, '& .Mui-selected': { bgcolor: `${C.maroonTint} !important`, color: `${C.maroon} !important` } }}>
+            <ToggleButtonGroup exclusive size="small" value={filter} onChange={(_, v) => v && setFilter(v)} sx={{ bgcolor: '#fff', '& .MuiToggleButton-root': { textTransform: 'none', fontWeight: 700, px: 1.75, borderColor: C.hairlineStrong }, '& .Mui-selected': { bgcolor: `${C.blueTint} !important`, color: `${C.blue} !important` } }}>
               <ToggleButton value="all">All</ToggleButton>
               <ToggleButton value="live">Live</ToggleButton>
               <ToggleButton value="scheduled">Scheduled</ToggleButton>

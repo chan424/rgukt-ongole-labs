@@ -20,8 +20,8 @@ export default function BackendStatusCard() {
     <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap>
       <Typography sx={{ fontSize: '0.82rem', color: C.inkSoft, fontWeight: 600 }}>Backend:</Typography>
       <Chip size="small" label="Apps Script connected" sx={{ bgcolor: C.greenTint, color: C.green }} />
-      <Chip size="small" label={s.gemini ? 'Gemini AI grading' : 'Heuristic grading (no Gemini key)'} sx={{ bgcolor: s.gemini ? C.maroonTint : C.slateTint, color: s.gemini ? C.maroon : C.slate }} />
-      <Chip size="small" label={s.firestore ? 'Firestore access OK' : 'Firestore access missing'} sx={{ bgcolor: s.firestore ? C.greenTint : C.terracottaTint, color: s.firestore ? C.green : C.terracotta }} />
+      <Chip size="small" label={s.gemini ? 'Gemini AI grading' : 'Heuristic grading (no Gemini key)'} sx={{ bgcolor: s.gemini ? C.blueTint : C.slateTint, color: s.gemini ? C.blue : C.slate }} />
+      <Chip size="small" label={s.firestore ? 'Firestore access OK' : 'Firestore access missing'} sx={{ bgcolor: s.firestore ? C.greenTint : C.redTint, color: s.firestore ? C.green : C.red }} />
     </Stack>
   ) : (
     <Alert severity="warning">The Apps Script backend is configured but not reachable ({s.error}). Answers are still saved; grade them from the Results page.</Alert>

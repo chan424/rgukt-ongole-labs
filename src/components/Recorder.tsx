@@ -115,11 +115,11 @@ export default function Recorder({ maxSeconds, value, onChange, disabled }: { ma
         </Alert>
       )}
       {err && <Alert severity="warning" sx={{ mb: 1.5 }}>{err}</Alert>}
-      <Box sx={{ p: 2.5, borderRadius: 3, border: `1px solid ${state === 'recording' ? C.terracotta : C.stone}`, bgcolor: state === 'recording' ? C.terracottaTint : '#FBF9F5', transition: 'all .2s' }}>
+      <Box sx={{ p: 2.5, borderRadius: 3, border: `1px solid ${state === 'recording' ? C.red : C.hairline}`, bgcolor: state === 'recording' ? C.redTint : C.surfaceAlt, transition: 'all .2s' }}>
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} alignItems={{ sm: 'center' }}>
           {state !== 'recording' ? (
             <Button variant="contained" size="large" startIcon={state === 'done' ? <ReplayRoundedIcon /> : <MicRoundedIcon />} onClick={start} disabled={disabled}
-              sx={{ borderRadius: 99, px: 3, bgcolor: C.terracotta, '&:hover': { bgcolor: '#9C3B26' } }}>
+              sx={{ borderRadius: 99, px: 3, bgcolor: C.red, '&:hover': { bgcolor: C.redDeep } }}>
               {state === 'done' ? 'Record again' : 'Record answer'}
             </Button>
           ) : (
@@ -129,12 +129,12 @@ export default function Recorder({ maxSeconds, value, onChange, disabled }: { ma
           )}
           <Box sx={{ flex: 1 }}>
             <Stack direction="row" justifyContent="space-between" sx={{ mb: 0.75 }}>
-              <Typography sx={{ fontWeight: 700, fontSize: '0.85rem', color: state === 'recording' ? C.terracotta : C.inkSoft }}>
+              <Typography sx={{ fontWeight: 700, fontSize: '0.85rem', color: state === 'recording' ? C.red : C.inkSoft }}>
                 {state === 'recording' ? '● Recording…' : state === 'done' ? 'Recording saved' : `Up to ${fmtClock(maxSeconds * 1000)} of speaking time`}
               </Typography>
               <Typography sx={{ fontVariantNumeric: 'tabular-nums', fontWeight: 700, fontSize: '0.85rem' }}>{fmtClock(elapsed * 1000)} / {fmtClock(maxSeconds * 1000)}</Typography>
             </Stack>
-            <LinearProgress variant="determinate" value={state === 'done' ? 100 : pct} sx={{ height: 6, borderRadius: 3, bgcolor: C.stone, '& .MuiLinearProgress-bar': { bgcolor: state === 'recording' ? C.terracotta : C.green } }} />
+            <LinearProgress variant="determinate" value={state === 'done' ? 100 : pct} sx={{ height: 6, borderRadius: 3, bgcolor: C.hairline, '& .MuiLinearProgress-bar': { bgcolor: state === 'recording' ? C.red : C.green } }} />
           </Box>
         </Stack>
         {url && <Box component="audio" controls src={url} sx={{ width: '100%', mt: 2, height: 36 }} />}

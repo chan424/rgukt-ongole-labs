@@ -42,11 +42,11 @@ export default function McqImportDialog({ open, onClose, onImport }: { open: boo
               {res.errors.length > 0 && <Alert severity="warning" sx={{ flex: 1 }}>{res.errors.length} row{res.errors.length === 1 ? '' : 's'} will be skipped — fix and re-upload, or import the valid ones.</Alert>}
             </Stack>
             {res.errors.length > 0 && (
-              <Box sx={{ mb: 2, p: 1.5, borderRadius: 2, bgcolor: C.terracottaTint }}>
+              <Box sx={{ mb: 2, p: 1.5, borderRadius: 2, bgcolor: C.redTint }}>
                 {res.errors.slice(0, 30).map((e) => <Typography key={e.row + e.message} sx={{ fontSize: '0.85rem' }}><b>Row {e.row}:</b> {e.message}</Typography>)}
               </Box>
             )}
-            <TableContainer sx={{ maxHeight: 380, border: `1px solid ${C.stone}`, borderRadius: 2 }}>
+            <TableContainer sx={{ maxHeight: 380, border: `1px solid ${C.hairline}`, borderRadius: 2 }}>
               <Table size="small" stickyHeader>
                 <TableHead><TableRow><TableCell>Row</TableCell><TableCell>Question</TableCell><TableCell>Options</TableCell><TableCell>Answer</TableCell><TableCell>Marks</TableCell></TableRow></TableHead>
                 <TableBody>

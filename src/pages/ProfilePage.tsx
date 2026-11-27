@@ -40,9 +40,9 @@ export default function ProfilePage({ onboarding }: { onboarding?: boolean }) {
   return (
     <Box sx={{ maxWidth: 760, mx: 'auto' }}>
       <Card sx={{ borderRadius: 5, overflow: 'hidden' }}>
-        <Box sx={{ height: 5, background: `linear-gradient(90deg, ${C.maroonDeep}, ${C.maroon} 60%, ${C.ochre})` }} />
+        <Box sx={{ height: 5, background: `linear-gradient(90deg, ${C.blueDeep}, ${C.blue} 60%, ${C.accent})` }} />
         <CardContent sx={{ p: { xs: 3, md: 4.5 } }}>
-          <Typography variant="overline" sx={{ color: C.ochre }}>{onboarding ? 'Welcome · one-time setup' : 'Faculty profile'}</Typography>
+          <Typography variant="overline" sx={{ color: C.accent }}>{onboarding ? 'Welcome · one-time setup' : 'Faculty profile'}</Typography>
           <Typography sx={{ fontFamily: FONT_DISPLAY, fontSize: { xs: '1.9rem', md: '2.3rem' }, fontWeight: 600, lineHeight: 1.15 }}>
             {onboarding ? 'Tell students who is conducting their lab' : 'Your faculty profile'}
           </Typography>

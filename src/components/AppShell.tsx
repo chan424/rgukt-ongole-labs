@@ -27,15 +27,14 @@ export default function AppShell({ children, onSignIn }: { children: ReactNode; 
 
   return (
     <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <AppBar position="static" elevation={0} sx={{ bgcolor: C.paper, color: C.ink, borderBottom: `1px solid ${C.stone}` }}>
-        <Box sx={{ height: 4, background: `linear-gradient(90deg, ${C.maroonDeep}, ${C.maroon} 60%, ${C.ochre})` }} />
+      <AppBar position="static" elevation={0} sx={{ bgcolor: "rgba(255,255,255,.78)", backdropFilter: "saturate(180%) blur(20px)", WebkitBackdropFilter: "saturate(180%) blur(20px)", color: C.ink, borderBottom: `1px solid ${C.hairline}` }}>
         <Container maxWidth="xl">
           <Toolbar disableGutters sx={{ minHeight: 68, gap: 2 }}>
             <Box component={RouterLink} to="/" sx={{ textDecoration: 'none', color: 'inherit' }}><Logo size={wide ? 38 : 32} withText /></Box>
             <Box sx={{ flex: 1 }} />
             {!inExam && wide && links.map((l) => (
-              <Button key={l.to} component={RouterLink} to={l.to} sx={{ color: active(l.to) ? C.maroon : C.inkSoft, fontWeight: 700, position: 'relative',
-                '&::after': active(l.to) ? { content: '""', position: 'absolute', left: 16, right: 16, bottom: 2, height: 2, bgcolor: C.ochre, borderRadius: 2 } : {} }}>{l.label}</Button>
+              <Button key={l.to} component={RouterLink} to={l.to} sx={{ color: active(l.to) ? C.blue : C.inkSoft, fontWeight: 700, position: 'relative',
+                '&::after': active(l.to) ? { content: '""', position: 'absolute', left: 16, right: 16, bottom: 2, height: 2, bgcolor: C.accent, borderRadius: 2 } : {} }}>{l.label}</Button>
             ))}
             {!inExam && !wide && links.length > 1 && (
               <>
@@ -47,14 +46,14 @@ export default function AppShell({ children, onSignIn }: { children: ReactNode; 
             )}
             {user ? (
               <>
-                <IconButton onClick={(e) => setAnchor(e.currentTarget)} aria-label="Account" sx={{ p: 0.25, border: `2px solid ${C.stone}` }}>
-                  <Avatar src={user.photoURL || undefined} sx={{ width: 34, height: 34, bgcolor: C.maroon, fontSize: '0.9rem' }}>{(displayName || 'U')[0]}</Avatar>
+                <IconButton onClick={(e) => setAnchor(e.currentTarget)} aria-label="Account" sx={{ p: 0.25, border: `2px solid ${C.hairline}` }}>
+                  <Avatar src={user.photoURL || undefined} sx={{ width: 34, height: 34, bgcolor: C.blue, fontSize: '0.9rem' }}>{(displayName || 'U')[0]}</Avatar>
                 </IconButton>
                 <Menu anchorEl={anchor} open={!!anchor} onClose={() => setAnchor(null)} transformOrigin={{ horizontal: 'right', vertical: 'top' }} anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}>
                   <Box sx={{ px: 2, py: 1.25, minWidth: 240 }}>
                     <Typography sx={{ fontWeight: 700 }}>{displayName}</Typography>
                     <Typography sx={{ fontSize: '0.8rem', color: C.inkSoft }}>{identity?.email}</Typography>
-                    <Typography sx={{ fontSize: '0.72rem', mt: 0.5, color: C.ochre, fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+                    <Typography sx={{ fontSize: '0.72rem', mt: 0.5, color: C.accent, fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
                       {identity ? roleLabel(identity.role) : ''}{identity?.batch ? ` · ${identity.batch} · ${identity.campusName}` : ''}
                     </Typography>
                   </Box>
@@ -75,7 +74,7 @@ export default function AppShell({ children, onSignIn }: { children: ReactNode; 
         <Container maxWidth="xl">{children}</Container>
       </Box>
       {!inExam && (
-        <Box component="footer" sx={{ borderTop: `1px solid ${C.stone}`, py: 3, mt: 4 }}>
+        <Box component="footer" sx={{ borderTop: `1px solid ${C.hairline}`, py: 3, mt: 4 }}>
           <Container maxWidth="xl">
             <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" spacing={1}>
               <Typography sx={{ fontSize: '0.82rem', color: C.inkMuted }}>RGUKT Ongole · Department of Computer Science &amp; Engineering</Typography>

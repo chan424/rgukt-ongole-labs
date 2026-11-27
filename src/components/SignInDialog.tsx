@@ -20,7 +20,7 @@ export default function SignInDialog({ open, onClose, onSignedIn, reason }: { op
   const go = async (hint: boolean) => { const ok = await signIn(hint); if (ok) { onClose(); onSignedIn?.(); } };
   return (
     <Dialog open={open} onClose={() => { clearError(); onClose(); }} maxWidth="xs" fullWidth>
-      <Box sx={{ height: 5, background: `linear-gradient(90deg, ${C.maroonDeep}, ${C.maroon} 60%, ${C.ochre})` }} />
+      <Box sx={{ height: 5, background: `linear-gradient(90deg, ${C.blueDeep}, ${C.blue} 60%, ${C.accent})` }} />
       <DialogContent sx={{ p: { xs: 3, sm: 4 } }}>
         <Stack alignItems="center" spacing={2} textAlign="center">
           <Logo size={48} withText={false} />
@@ -29,7 +29,7 @@ export default function SignInDialog({ open, onClose, onSignedIn, reason }: { op
           {!isFirebaseConfigured && <Alert severity="info" sx={{ textAlign: 'left' }}>Sign-in turns on once the site owner connects Firebase (SETUP.md, step 1). Meanwhile, try the demo exam.</Alert>}
           {error && <Alert severity="error" sx={{ textAlign: 'left' }}>{error}</Alert>}
           <Button fullWidth size="large" variant="outlined" startIcon={<GoogleG />} onClick={() => go(true)} disabled={!isFirebaseConfigured}
-            sx={{ py: 1.25, bgcolor: '#fff', color: C.ink, borderColor: C.stoneDark, fontSize: '1rem' }}>
+            sx={{ py: 1.25, bgcolor: '#fff', color: C.ink, borderColor: C.hairlineStrong, fontSize: '1rem' }}>
             Continue with Google
           </Button>
           <Link component="button" underline="hover" onClick={() => go(false)} disabled={!isFirebaseConfigured} sx={{ fontSize: '0.8rem', color: C.inkMuted }}>

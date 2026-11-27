@@ -22,10 +22,10 @@ function MarksBig({ marks, max }: { marks: number | null; max: number }) {
 function Issues({ a }: { a: { issues?: CodeAnalysis['issues'] } }) {
   if (!a.issues?.length) return null;
   return (
-    <Box sx={{ mt: 1.5, borderRadius: 2, overflow: 'hidden', border: `1px solid ${C.stone}` }}>
+    <Box sx={{ mt: 1.5, borderRadius: 2, overflow: 'hidden', border: `1px solid ${C.hairline}` }}>
       {a.issues.slice(0, 12).map((x, i) => (
-        <Stack key={i} direction="row" spacing={1.25} alignItems="flex-start" sx={{ px: 1.5, py: 0.9, bgcolor: i % 2 ? '#FBF9F5' : '#fff', borderTop: i ? `1px solid ${C.stone}` : 0 }}>
-          {x.severity === 'error' ? <ErrorOutlineRoundedIcon sx={{ fontSize: 18, color: C.terracotta, mt: '1px' }} /> : <WarningAmberRoundedIcon sx={{ fontSize: 18, color: C.amber, mt: '1px' }} />}
+        <Stack key={i} direction="row" spacing={1.25} alignItems="flex-start" sx={{ px: 1.5, py: 0.9, bgcolor: i % 2 ? C.surfaceAlt : '#fff', borderTop: i ? `1px solid ${C.hairline}` : 0 }}>
+          {x.severity === 'error' ? <ErrorOutlineRoundedIcon sx={{ fontSize: 18, color: C.red, mt: '1px' }} /> : <WarningAmberRoundedIcon sx={{ fontSize: 18, color: C.amber, mt: '1px' }} />}
           <Typography sx={{ fontFamily: FONT_MONO, fontSize: '0.78rem', color: C.inkMuted, minWidth: 54 }}>line {x.line}</Typography>
           <Typography sx={{ fontSize: '0.86rem' }}>{x.message}</Typography>
         </Stack>
@@ -43,8 +43,8 @@ function Points({ covered, missed }: { covered?: string[]; missed?: string[] }) 
         <Stack spacing={0.5}>{(covered || []).map((p) => <Stack key={p} direction="row" spacing={0.75}><CheckCircleRoundedIcon sx={{ fontSize: 17, color: C.green, mt: '2px' }} /><Typography sx={{ fontSize: '0.86rem' }}>{p}</Typography></Stack>)}</Stack>
       </Box>
       <Box sx={{ flex: 1 }}>
-        <Typography sx={{ fontWeight: 700, fontSize: '0.8rem', color: C.terracotta, mb: 0.75 }}>Missed ({missed?.length || 0})</Typography>
-        <Stack spacing={0.5}>{(missed || []).map((p) => <Stack key={p} direction="row" spacing={0.75}><CancelRoundedIcon sx={{ fontSize: 17, color: C.terracotta, mt: '2px' }} /><Typography sx={{ fontSize: '0.86rem' }}>{p}</Typography></Stack>)}</Stack>
+        <Typography sx={{ fontWeight: 700, fontSize: '0.8rem', color: C.red, mb: 0.75 }}>Missed ({missed?.length || 0})</Typography>
+        <Stack spacing={0.5}>{(missed || []).map((p) => <Stack key={p} direction="row" spacing={0.75}><CancelRoundedIcon sx={{ fontSize: 17, color: C.red, mt: '2px' }} /><Typography sx={{ fontSize: '0.86rem' }}>{p}</Typography></Stack>)}</Stack>
       </Box>
     </Stack>
   );
@@ -60,7 +60,7 @@ export default function ResultPanel({ type, max, result, local, pending }: { typ
   const a = result && result.type === 'code' ? result : local;
   const engine = result ? (result.override ? 'manual' : result.engine) : 'pending';
   return (
-    <Box sx={{ mt: 2.5, p: { xs: 2, md: 2.5 }, borderRadius: 3, bgcolor: '#fff', border: `1px solid ${C.stone}`, borderLeft: `4px solid ${result ? (marks === max ? C.green : marks ? C.ochre : C.terracotta) : C.amber}`, animation: 'rise .35s ease-out', '@keyframes rise': { from: { opacity: 0, transform: 'translateY(6px)' }, to: { opacity: 1, transform: 'none' } } }}>
+    <Box sx={{ mt: 2.5, p: { xs: 2, md: 2.5 }, borderRadius: 3, bgcolor: '#fff', border: `1px solid ${C.hairline}`, borderLeft: `4px solid ${result ? (marks === max ? C.green : marks ? C.accent : C.red) : C.amber}`, animation: 'rise .35s ease-out', '@keyframes rise': { from: { opacity: 0, transform: 'translateY(6px)' }, to: { opacity: 1, transform: 'none' } } }}>
       <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1.5 }}>
         <Typography sx={{ fontWeight: 800, fontSize: '0.78rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: C.inkSoft }}>Result</Typography>
         <EngineBadge engine={engine} />
@@ -72,8 +72,8 @@ export default function ResultPanel({ type, max, result, local, pending }: { typ
             <Box sx={{ flex: 1 }}>
               <Typography sx={{ fontSize: '0.7rem', fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: C.inkMuted }}>1 · Syntax &amp; run-readiness</Typography>
               <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 0.5 }}>
-                {a.syntaxOk ? <CheckCircleRoundedIcon sx={{ color: C.green }} /> : <ErrorOutlineRoundedIcon sx={{ color: C.terracotta }} />}
-                <Typography sx={{ fontWeight: 700, color: a.syntaxOk ? C.green : C.terracotta }}>{a.syntaxOk ? 'Valid syntax' : 'Syntax issues found'}</Typography>
+                {a.syntaxOk ? <CheckCircleRoundedIcon sx={{ color: C.green }} /> : <ErrorOutlineRoundedIcon sx={{ color: C.red }} />}
+                <Typography sx={{ fontWeight: 700, color: a.syntaxOk ? C.green : C.red }}>{a.syntaxOk ? 'Valid syntax' : 'Syntax issues found'}</Typography>
               </Stack>
               <Typography sx={{ fontSize: '0.86rem', color: C.inkSoft, mt: 0.25 }}>{a.verdict}</Typography>
             </Box>
@@ -89,7 +89,7 @@ export default function ResultPanel({ type, max, result, local, pending }: { typ
           <Issues a={a} />
           {!!a.aiReasons?.length && (
             <Stack direction="row" flexWrap="wrap" gap={0.75} sx={{ mt: 1.5 }}>
-              {a.aiReasons.map((r) => <Chip key={r} size="small" label={r} variant="outlined" sx={{ borderColor: C.stone, fontWeight: 500, height: 'auto', py: 0.4, '& .MuiChip-label': { whiteSpace: 'normal' } }} />)}
+              {a.aiReasons.map((r) => <Chip key={r} size="small" label={r} variant="outlined" sx={{ borderColor: C.hairline, fontWeight: 500, height: 'auto', py: 0.4, '& .MuiChip-label': { whiteSpace: 'normal' } }} />)}
             </Stack>
           )}
         </>
@@ -100,7 +100,7 @@ export default function ResultPanel({ type, max, result, local, pending }: { typ
           <MarksBig marks={marks} max={max} />
           {result && (
             <Chip icon={result.correct ? <CheckCircleRoundedIcon /> : <CancelRoundedIcon />} label={result.correct ? 'Correct' : 'Incorrect'}
-              sx={{ bgcolor: result.correct ? C.greenTint : C.terracottaTint, color: result.correct ? C.green : C.terracotta, '& .MuiChip-icon': { color: 'inherit' }, fontSize: '0.9rem', height: 32 }} />
+              sx={{ bgcolor: result.correct ? C.greenTint : C.redTint, color: result.correct ? C.green : C.red, '& .MuiChip-icon': { color: 'inherit' }, fontSize: '0.9rem', height: 32 }} />
           )}
         </Stack>
       )}

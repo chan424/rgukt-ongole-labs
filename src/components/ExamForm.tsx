@@ -46,7 +46,7 @@ export default function ExamForm({ value, onChange, error }: { value: ExamInput;
         <TextField label="Closes at (optional)" type="datetime-local" value={toLocal(value.endAt)} onChange={(e) => set('endAt', fromLocal(e.target.value))} slotProps={{ inputLabel: { shrink: true } }} helperText="Blank = open until you close it" />
       </Stack>
       <TextField label="Instructions for students" multiline minRows={3} value={value.instructions} onChange={(e) => set('instructions', e.target.value)} placeholder="e.g. Answer all questions. Programs must be written in C. Use of mobile phones is not allowed." />
-      <Box sx={{ p: 1.5, borderRadius: 2.5, border: `1px solid ${C.stone}`, bgcolor: '#FBF9F5' }}>
+      <Box sx={{ p: 1.5, borderRadius: 2.5, border: `1px solid ${C.hairline}`, bgcolor: C.surfaceAlt }}>
         <FormControlLabel control={<Switch checked={value.oneAttempt} onChange={(e) => set('oneAttempt', e.target.checked)} />} label={<Box><Typography sx={{ fontWeight: 700 }}>One-attempt lock</Typography><Typography sx={{ fontSize: '0.82rem', color: C.inkSoft }}>Each answer can be submitted only once. Turn off for practice exams where students may revise answers.</Typography></Box>} sx={{ alignItems: 'flex-start', m: 0, '& .MuiSwitch-root': { mt: -0.5 } }} />
         <FormControlLabel control={<Switch checked={value.shuffleMcq} onChange={(e) => set('shuffleMcq', e.target.checked)} />} label={<Box><Typography sx={{ fontWeight: 700 }}>Shuffle MCQs</Typography><Typography sx={{ fontSize: '0.82rem', color: C.inkSoft }}>Each student sees the MCQs in a different order.</Typography></Box>} sx={{ alignItems: 'flex-start', m: 0, mt: 1.5, '& .MuiSwitch-root': { mt: -0.5 } }} />
       </Box>

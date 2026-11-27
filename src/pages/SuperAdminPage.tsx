@@ -43,11 +43,11 @@ export default function SuperAdminPage() {
       <Grid container spacing={2} sx={{ mb: 3 }}>
         <Grid size={{ xs: 6, md: 2.4 }}><Stat label="Lab exams" value={exams.length} /></Grid>
         <Grid size={{ xs: 6, md: 2.4 }}><Stat label="Live now" value={exams.filter((e) => liveState(e) === 'live').length} accent={C.green} /></Grid>
-        <Grid size={{ xs: 6, md: 2.4 }}><Stat label="Faculty" value={faculty.length} accent={C.ochre} /></Grid>
+        <Grid size={{ xs: 6, md: 2.4 }}><Stat label="Faculty" value={faculty.length} accent={C.accent} /></Grid>
         <Grid size={{ xs: 6, md: 2.4 }}><Stat label="Students" value={students} hint={`${subs.length} attempts`} accent={C.slate} /></Grid>
-        <Grid size={{ xs: 12, md: 2.4 }}><Stat label="Flagged attempts" value={flagged} hint=">2 tab switches / pastes" accent={C.terracotta} /></Grid>
+        <Grid size={{ xs: 12, md: 2.4 }}><Stat label="Flagged attempts" value={flagged} hint=">2 tab switches / pastes" accent={C.red} /></Grid>
       </Grid>
-      <Tabs value={tab} onChange={(_, v) => setTab(v)} sx={{ mb: 2, borderBottom: `1px solid ${C.stone}` }}>
+      <Tabs value={tab} onChange={(_, v) => setTab(v)} sx={{ mb: 2, borderBottom: `1px solid ${C.hairline}` }}>
         <Tab label={`All exams (${exams.length})`} /><Tab label={`Faculty (${faculty.length})`} /><Tab label={`Submissions (${subs.length})`} /><Tab label="Audit log" />
       </Tabs>
       <Paper variant="outlined" sx={{ borderRadius: 3, overflow: 'hidden' }}>
@@ -108,7 +108,7 @@ export default function SuperAdminPage() {
                   <TableRow key={a.id}>
                     <TableCell sx={{ whiteSpace: 'nowrap', fontSize: '0.8rem' }}>{a.at?.toDate().toLocaleString('en-IN')}</TableCell>
                     <TableCell>{a.actor}</TableCell>
-                    <TableCell><Chip size="small" label={a.action} sx={{ fontFamily: FONT_MONO, bgcolor: C.paper }} /></TableCell>
+                    <TableCell><Chip size="small" label={a.action} sx={{ fontFamily: FONT_MONO, bgcolor: C.canvas }} /></TableCell>
                     <TableCell sx={{ fontFamily: FONT_MONO, fontSize: '0.78rem' }}>{a.target}</TableCell>
                     <TableCell sx={{ fontSize: '0.82rem' }}>{a.detail}</TableCell>
                   </TableRow>

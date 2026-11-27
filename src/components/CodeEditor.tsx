@@ -80,15 +80,15 @@ export default function CodeEditor({ value, onChange, language, telemetry, readO
   };
 
   return (
-    <Box sx={{ borderRadius: 2.5, overflow: 'hidden', border: `1px solid ${C.codeLine}`, bgcolor: C.code, boxShadow: '0 1px 0 rgba(0,0,0,.04), 0 10px 30px -18px rgba(30,27,25,.6)' }}>
-      <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ px: 1.75, py: 0.9, borderBottom: `1px solid ${C.codeLine}`, bgcolor: '#191614' }}>
+    <Box sx={{ borderRadius: 2.5, overflow: 'hidden', border: `1px solid ${C.codeLine}`, bgcolor: C.code, boxShadow: '0 1px 0 rgba(0,0,0,.04), 0 10px 30px -18px rgba(0,0,0,.35)' }}>
+      <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ px: 1.75, py: 0.9, borderBottom: `1px solid ${C.codeLine}`, bgcolor: C.codeHeader }}>
         <Stack direction="row" spacing={0.75}>
-          {['#B4482F', '#B87D2B', '#3F7A4E'].map((c) => <Box key={c} sx={{ width: 9, height: 9, borderRadius: '50%', bgcolor: c, opacity: 0.85 }} />)}
+          {['#FF5F57', '#FEBC2E', '#28C840'].map((c) => <Box key={c} sx={{ width: 9, height: 9, borderRadius: '50%', bgcolor: c, opacity: 0.85 }} />)}
         </Stack>
-        <Typography sx={{ fontFamily: FONT_MONO, fontSize: '0.72rem', color: '#A99E90', letterSpacing: '0.06em', textTransform: 'uppercase' }}>{language}</Typography>
+        <Typography sx={{ fontFamily: FONT_MONO, fontSize: '0.72rem', color: '#8E8E93', letterSpacing: '0.06em', textTransform: 'uppercase' }}>{language}</Typography>
       </Stack>
       <Box sx={{ display: 'flex', maxHeight: 520, overflow: 'auto' }} onScroll={(e) => { if (gutter.current) gutter.current.scrollTop = (e.target as HTMLElement).scrollTop; }}>
-        <Box ref={gutter} aria-hidden sx={{ py: 1.5, pl: 1.5, pr: 1.25, color: '#6E655B', fontFamily: FONT_MONO, fontSize: 13.5, lineHeight: '21px', whiteSpace: 'pre', textAlign: 'right', userSelect: 'none', borderRight: `1px solid ${C.codeLine}`, minWidth: 44 }}>{nums}</Box>
+        <Box ref={gutter} aria-hidden sx={{ py: 1.5, pl: 1.5, pr: 1.25, color: '#6E6E73', fontFamily: FONT_MONO, fontSize: 13.5, lineHeight: '21px', whiteSpace: 'pre', textAlign: 'right', userSelect: 'none', borderRight: `1px solid ${C.codeLine}`, minWidth: 44 }}>{nums}</Box>
         <Box
           component="textarea"
           ref={ta}
@@ -106,9 +106,9 @@ export default function CodeEditor({ value, onChange, language, telemetry, readO
           onFocus={() => { focusAt.current = Date.now(); }}
           onBlur={() => { if (focusAt.current) { const d = Date.now() - focusAt.current; track((t) => { t.activeMs += d; }); focusAt.current = null; } }}
           sx={{
-            flex: 1, resize: 'none', border: 0, outline: 0, bgcolor: 'transparent', color: C.codeText, caretColor: '#D7A55A',
+            flex: 1, resize: 'none', border: 0, outline: 0, bgcolor: 'transparent', color: C.codeText, caretColor: '#0A84FF',
             fontFamily: FONT_MONO, fontSize: 13.5, lineHeight: '21px', py: 1.5, px: 1.75, whiteSpace: 'pre', overflow: 'hidden', tabSize: 4,
-            '&::selection': { bgcolor: 'rgba(184,125,43,.35)' },
+            '&::selection': { bgcolor: 'rgba(10,132,255,.4)' },
           }}
         />
       </Box>

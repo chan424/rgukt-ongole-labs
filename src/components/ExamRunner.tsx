@@ -9,7 +9,7 @@ import ChevronLeftRoundedIcon from '@mui/icons-material/ChevronLeftRounded';
 import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
 import FlagRoundedIcon from '@mui/icons-material/FlagRounded';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { C, FONT_DISPLAY, FONT_MONO } from '../theme';
+import { C, FONT_DISPLAY, FONT_MONO, TYPE_CHIP } from '../theme';
 import { LANGUAGES, TYPE_LABEL, emptyTelemetry, type Answer, type CodeLanguage, type Exam, type GradeResult, type Question, type Submission, type Telemetry } from '../lib/types';
 import { fmtClock, remainingMs, round2 } from '../lib/examStatus';
 import { analyseCode } from '../lib/evaluator';
@@ -160,11 +160,11 @@ export default function ExamRunner(p: RunnerProps) {
           <Box key={qq.id} component="button" onClick={() => setIdx(i)}
             sx={{
               all: 'unset', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 1.25, px: 1.25, py: 1, borderRadius: 2,
-              border: `1px solid ${active ? C.maroon : C.stone}`, bgcolor: active ? C.maroonTint : '#fff', transition: 'all .15s',
-              '&:hover': { borderColor: C.maroon }, '&:focus-visible': { outline: `2px solid ${C.ochre}` },
+              border: `1px solid ${active ? C.blue : C.hairline}`, bgcolor: active ? C.blueTint : '#fff', transition: 'all .15s',
+              '&:hover': { borderColor: C.blue }, '&:focus-visible': { outline: `2px solid ${C.accent}` },
             }}>
             <Box sx={{ width: 28, height: 28, borderRadius: 1.5, display: 'grid', placeItems: 'center', fontWeight: 800, fontSize: '0.8rem', flexShrink: 0,
-              bgcolor: r ? C.green : a ? C.amber : C.paper, color: r || a ? '#fff' : C.inkSoft, border: r || a ? 0 : `1px solid ${C.stoneDark}` }}>{i + 1}</Box>
+              bgcolor: r ? C.green : a ? C.amber : C.canvas, color: r || a ? '#fff' : C.inkSoft, border: r || a ? 0 : `1px solid ${C.hairlineStrong}` }}>{i + 1}</Box>
             <Box sx={{ minWidth: 0, flex: 1 }}>
               <Typography sx={{ fontSize: '0.8rem', fontWeight: 700, lineHeight: 1.2 }}>{TYPE_LABEL[qq.type]}</Typography>
               <Typography sx={{ fontSize: '0.72rem', color: C.inkMuted }}>{m !== null ? `${m} / ${qq.marks}` : a ? 'Submitted' : `${qq.marks} mark${qq.marks === 1 ? '' : 's'}`}</Typography>
@@ -185,10 +185,10 @@ export default function ExamRunner(p: RunnerProps) {
           </Box>
           <Stack direction="row" spacing={1.25} alignItems="center">
             <Tooltip title="Marks from graded questions so far">
-              <Chip label={`Score ${scored.got} / ${scored.max || 0}`} sx={{ bgcolor: C.ochreTint, color: '#7A5218', fontVariantNumeric: 'tabular-nums' }} />
+              <Chip label={`Score ${scored.got} / ${scored.max || 0}`} sx={{ bgcolor: C.accentTint, color: C.accentInk, fontVariantNumeric: 'tabular-nums' }} />
             </Tooltip>
             <Chip icon={<TimerOutlinedIcon />} label={fmtClock(remaining)}
-              sx={{ fontFamily: FONT_MONO, fontWeight: 700, fontSize: '0.95rem', height: 34, px: 0.5, bgcolor: timeLow ? C.terracotta : C.ink, color: '#fff', '& .MuiChip-icon': { color: '#fff' },
+              sx={{ fontFamily: FONT_MONO, fontWeight: 700, fontSize: '0.95rem', height: 34, px: 0.5, bgcolor: timeLow ? C.red : C.ink, color: '#fff', '& .MuiChip-icon': { color: '#fff' },
                 ...(remaining < 60_000 ? { animation: 'blink 1s steps(2) infinite', '@keyframes blink': { '50%': { opacity: 0.55 } } } : {}) }} />
             {wide && document.fullscreenEnabled && !document.fullscreenElement && (
               <Tooltip title="Full screen (recommended)"><Button size="small" variant="outlined" onClick={() => document.documentElement.requestFullscreen().catch(() => undefined)}><FullscreenRoundedIcon /></Button></Tooltip>
@@ -196,7 +196,7 @@ export default function ExamRunner(p: RunnerProps) {
             <Button variant="contained" startIcon={<FlagRoundedIcon />} onClick={() => setConfirm(true)}>Finish exam</Button>
           </Stack>
         </Stack>
-        <LinearProgress variant="determinate" value={(answers.size / questions.length) * 100} sx={{ mt: 1.25, height: 4, borderRadius: 2, bgcolor: C.stone, '& .MuiLinearProgress-bar': { bgcolor: C.maroon } }} />
+        <LinearProgress variant="determinate" value={(answers.size / questions.length) * 100} sx={{ mt: 1.25, height: 4, borderRadius: 2, bgcolor: C.hairline, '& .MuiLinearProgress-bar': { bgcolor: C.blue } }} />
       </Paper>
 
       {warn && <Alert severity="warning" onClose={() => setWarn('')} sx={{ mb: 2 }}>{warn}</Alert>}
@@ -215,16 +215,16 @@ export default function ExamRunner(p: RunnerProps) {
         ) : (
           <Stack direction="row" spacing={0.75} sx={{ overflowX: 'auto', width: '100%', pb: 0.5 }}>
             {questions.map((qq, i) => (
-              <Chip key={qq.id} label={i + 1} onClick={() => setIdx(i)} sx={{ fontWeight: 800, bgcolor: results.has(qq.id) ? C.green : answers.has(qq.id) ? C.amber : i === idx ? C.maroon : '#fff', color: results.has(qq.id) || answers.has(qq.id) || i === idx ? '#fff' : C.ink, border: `1px solid ${C.stone}` }} />
+              <Chip key={qq.id} label={i + 1} onClick={() => setIdx(i)} sx={{ fontWeight: 800, bgcolor: results.has(qq.id) ? C.green : answers.has(qq.id) ? C.amber : i === idx ? C.blue : '#fff', color: results.has(qq.id) || answers.has(qq.id) || i === idx ? '#fff' : C.ink, border: `1px solid ${C.hairline}` }} />
             ))}
           </Stack>
         )}
 
         <Paper variant="outlined" sx={{ flex: 1, width: '100%', p: { xs: 2, md: 3.5 }, borderRadius: 4, minWidth: 0 }}>
           <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1.75 }}>
-            <Chip size="small" label={`Question ${idx + 1} of ${questions.length}`} sx={{ bgcolor: C.paper }} />
-            <Chip size="small" label={TYPE_LABEL[q.type]} sx={{ bgcolor: C.maroonTint, color: C.maroon }} />
-            <Chip size="small" label={`${q.marks} mark${q.marks === 1 ? '' : 's'}`} sx={{ bgcolor: C.ochreTint, color: '#7A5218' }} />
+            <Chip size="small" label={`Question ${idx + 1} of ${questions.length}`} sx={{ bgcolor: C.canvas }} />
+            <Chip size="small" label={TYPE_LABEL[q.type]} sx={{ bgcolor: TYPE_CHIP[q.type].bg, color: TYPE_CHIP[q.type].fg }} />
+            <Chip size="small" label={`${q.marks} mark${q.marks === 1 ? '' : 's'}`} sx={{ bgcolor: C.accentTint, color: C.accentInk }} />
             {q.type === 'code' && <Chip size="small" label={LANGUAGES.find((l) => l.value === (q.language || 'c'))?.label} sx={{ fontFamily: FONT_MONO, bgcolor: C.code, color: C.codeText }} />}
           </Stack>
           <Typography onCopy={(e) => e.preventDefault()} sx={{ fontFamily: FONT_DISPLAY, fontSize: { xs: '1.2rem', md: '1.4rem' }, lineHeight: 1.45, whiteSpace: 'pre-wrap', mb: 2.5, userSelect: 'none' }}>
@@ -239,9 +239,9 @@ export default function ExamRunner(p: RunnerProps) {
                   const show = res && sel;
                   return (
                     <FormControlLabel key={L} value={L} disabled={locked}
-                      control={<Radio sx={{ '&.Mui-checked': { color: C.maroon } }} />}
+                      control={<Radio sx={{ '&.Mui-checked': { color: C.blue } }} />}
                       label={<Typography sx={{ fontSize: '0.98rem' }}><Box component="span" sx={{ fontWeight: 800, mr: 1, color: C.inkMuted }}>{L}.</Box>{o}</Typography>}
-                      sx={{ m: 0, px: 1.25, py: 0.5, borderRadius: 2, border: `1.5px solid ${show ? (res!.correct ? C.green : C.terracotta) : sel ? C.maroon : C.stone}`, bgcolor: show ? (res!.correct ? C.greenTint : C.terracottaTint) : sel ? C.maroonTint : '#fff', transition: 'all .15s', '& .MuiFormControlLabel-label.Mui-disabled': { color: C.ink } }} />
+                      sx={{ m: 0, px: 1.25, py: 0.5, borderRadius: 2, border: `1.5px solid ${show ? (res!.correct ? C.green : C.red) : sel ? C.blue : C.hairline}`, bgcolor: show ? (res!.correct ? C.greenTint : C.redTint) : sel ? C.blueTint : '#fff', transition: 'all .15s', '& .MuiFormControlLabel-label.Mui-disabled': { color: C.ink } }} />
                   );
                 })}
               </Stack>

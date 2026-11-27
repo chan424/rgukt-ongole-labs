@@ -4,7 +4,7 @@ import { listAnswers, listResults, recomputeTotals, writeResult, forceSubmit, re
 import { fetchVivaAudio, regradeOnServer } from '../lib/backend';
 import { gradeLocally } from '../lib/grading';
 import { TYPE_LABEL, type Answer, type AnswerKey, type Exam, type GradeResult, type Question, type Submission } from '../lib/types';
-import { C, FONT_DISPLAY, FONT_MONO } from '../theme';
+import { C, FONT_DISPLAY, FONT_MONO, TYPE_CHIP } from '../theme';
 import ResultPanel from './ResultPanel';
 import { useNotify } from './Notify';
 
@@ -53,13 +53,13 @@ export default function StudentDialog({ exam, sub, questions, keys, actor, backe
         <Typography sx={{ fontFamily: FONT_DISPLAY, fontSize: '1.6rem', fontWeight: 600 }}>{sub.name || sub.studentId} <Box component="span" sx={{ fontFamily: FONT_MONO, fontSize: '1rem', color: C.inkMuted }}>{sub.studentId}</Box></Typography>
         <Stack direction="row" spacing={1} sx={{ mt: 1 }} flexWrap="wrap" useFlexGap>
           <Chip size="small" label={sub.status === 'submitted' ? (sub.autoSubmitted ? 'Auto-submitted' : 'Submitted') : 'In progress'} sx={{ bgcolor: sub.status === 'submitted' ? C.greenTint : C.amberTint }} />
-          <Chip size="small" label={`Score ${sub.totalScore ?? 0} / ${exam.totalMarks}`} sx={{ bgcolor: C.ochreTint }} />
-          <Chip size="small" label={`Tab switches ${t.tabSwitches}`} sx={{ bgcolor: t.tabSwitches > 2 ? C.terracottaTint : C.paper }} />
-          <Chip size="small" label={`Window blurs ${t.blurs}`} sx={{ bgcolor: C.paper }} />
-          <Chip size="small" label={`Pastes ${t.pastes}`} sx={{ bgcolor: t.pastes > 2 ? C.terracottaTint : C.paper }} />
-          <Chip size="small" label={`Full-screen exits ${t.fullscreenExits}`} sx={{ bgcolor: C.paper }} />
-          <Chip size="small" label={`Started ${sub.startedAt?.toDate().toLocaleString('en-IN') || '—'}`} sx={{ bgcolor: C.paper }} />
-          {sub.submittedAt && <Chip size="small" label={`Submitted ${sub.submittedAt.toDate().toLocaleString('en-IN')}`} sx={{ bgcolor: C.paper }} />}
+          <Chip size="small" label={`Score ${sub.totalScore ?? 0} / ${exam.totalMarks}`} sx={{ bgcolor: C.accentTint }} />
+          <Chip size="small" label={`Tab switches ${t.tabSwitches}`} sx={{ bgcolor: t.tabSwitches > 2 ? C.redTint : C.canvas }} />
+          <Chip size="small" label={`Window blurs ${t.blurs}`} sx={{ bgcolor: C.canvas }} />
+          <Chip size="small" label={`Pastes ${t.pastes}`} sx={{ bgcolor: t.pastes > 2 ? C.redTint : C.canvas }} />
+          <Chip size="small" label={`Full-screen exits ${t.fullscreenExits}`} sx={{ bgcolor: C.canvas }} />
+          <Chip size="small" label={`Started ${sub.startedAt?.toDate().toLocaleString('en-IN') || '—'}`} sx={{ bgcolor: C.canvas }} />
+          {sub.submittedAt && <Chip size="small" label={`Submitted ${sub.submittedAt.toDate().toLocaleString('en-IN')}`} sx={{ bgcolor: C.canvas }} />}
         </Stack>
       </DialogTitle>
       <DialogContent dividers>
@@ -67,13 +67,13 @@ export default function StudentDialog({ exam, sub, questions, keys, actor, backe
           {questions.map((q, i) => {
             const a = answers.get(q.id); const r = results.get(q.id);
             return (
-              <Box key={q.id} sx={{ p: 2, borderRadius: 3, border: `1px solid ${C.stone}`, bgcolor: '#fff' }}>
+              <Box key={q.id} sx={{ p: 2, borderRadius: 3, border: `1px solid ${C.hairline}`, bgcolor: '#fff' }}>
                 <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1 }}>
-                  <Chip size="small" label={`Q${i + 1} · ${TYPE_LABEL[q.type]}`} sx={{ bgcolor: C.maroonTint, color: C.maroon }} />
+                  <Chip size="small" label={`Q${i + 1} · ${TYPE_LABEL[q.type]}`} sx={{ bgcolor: TYPE_CHIP[q.type].bg, color: TYPE_CHIP[q.type].fg }} />
                   <Typography sx={{ fontSize: '0.85rem', color: C.inkMuted }}>{q.marks} marks</Typography>
                 </Stack>
                 <Typography sx={{ fontWeight: 600, whiteSpace: 'pre-wrap' }}>{q.prompt}</Typography>
-                {!a ? <Typography sx={{ mt: 1, color: C.terracotta }}>Not answered</Typography> : (
+                {!a ? <Typography sx={{ mt: 1, color: C.red }}>Not answered</Typography> : (
                   <>
                     <Divider sx={{ my: 1.5 }} />
                     {q.type === 'mcq' && <Typography>Selected: <b>{a.response}</b>{q.options && a.response ? ` — ${q.options['ABCD'.indexOf(a.response)] || ''}` : ''} · Key: <b style={{ color: C.green }}>{keys.get(q.id)?.correct}</b></Typography>}

@@ -21,7 +21,7 @@ export default function ManualField({ url, name, label, onChange }: { url: strin
     finally { setBusy(false); if (input.current) input.current.value = ''; }
   };
   return (
-    <Box sx={{ p: 2, borderRadius: 2.5, border: `1px dashed ${C.stoneDark}`, bgcolor: '#FBF9F5' }}>
+    <Box sx={{ p: 2, borderRadius: 2.5, border: `1px dashed ${C.hairlineStrong}`, bgcolor: C.surfaceAlt }}>
       <Typography sx={{ fontWeight: 700, mb: 0.5 }}>Lab manual <Box component="span" sx={{ color: C.inkMuted, fontWeight: 500 }}>(optional)</Box></Typography>
       <Typography sx={{ fontSize: '0.85rem', color: C.inkSoft, mb: 1.5 }}>
         {isBackendConfigured ? 'Upload a PDF / DOCX / TXT (saved to the department Drive, dataongole@gmail.com) or paste a link.' : 'Paste a Google Drive or web link. (File upload turns on when the Apps Script backend is connected.)'}

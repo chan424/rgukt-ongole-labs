@@ -124,7 +124,7 @@ export default function ExamAdminPage() {
       <Button component={RouterLink} to="/faculty" startIcon={<ArrowBackRoundedIcon />} sx={{ mb: 1.5, color: C.inkSoft }}>My exams</Button>
       <Stack direction={{ xs: 'column', md: 'row' }} justifyContent="space-between" spacing={2} sx={{ mb: 3 }}>
         <Box>
-          <Stack direction="row" spacing={1} alignItems="center"><StatusChip state={liveState(exam)} /><Typography variant="overline" sx={{ color: C.ochre }}>Results &amp; mark sheet</Typography></Stack>
+          <Stack direction="row" spacing={1} alignItems="center"><StatusChip state={liveState(exam)} /><Typography variant="overline" sx={{ color: C.accent }}>Results &amp; mark sheet</Typography></Stack>
           <Typography sx={{ fontFamily: FONT_DISPLAY, fontSize: { xs: '1.9rem', md: '2.4rem' }, fontWeight: 600, lineHeight: 1.15 }}>{exam.subject}</Typography>
           <Typography sx={{ color: C.inkSoft }}>{exam.lab} · {exam.section || 'All sections'} · {mixText(exam.mix)} · {exam.totalMarks} marks</Typography>
         </Box>
@@ -140,9 +140,9 @@ export default function ExamAdminPage() {
         <Grid size={{ xs: 6, md: 2 }}><Stat label="Attempts" value={stats.attempts} /></Grid>
         <Grid size={{ xs: 6, md: 2 }}><Stat label="Submitted" value={stats.submitted} accent={C.green} /></Grid>
         <Grid size={{ xs: 6, md: 2 }}><Stat label="In progress" value={stats.live} accent={C.amber} /></Grid>
-        <Grid size={{ xs: 6, md: 2 }}><Stat label="Average" value={stats.avg} hint={`of ${exam.totalMarks}`} accent={C.ochre} /></Grid>
+        <Grid size={{ xs: 6, md: 2 }}><Stat label="Average" value={stats.avg} hint={`of ${exam.totalMarks}`} accent={C.accent} /></Grid>
         <Grid size={{ xs: 6, md: 2 }}><Stat label="Highest" value={stats.top} accent={C.slate} /></Grid>
-        <Grid size={{ xs: 6, md: 2 }}><Stat label="Flagged" value={stats.flagged} hint=">2 tab switches / pastes" accent={C.terracotta} /></Grid>
+        <Grid size={{ xs: 6, md: 2 }}><Stat label="Flagged" value={stats.flagged} hint=">2 tab switches / pastes" accent={C.red} /></Grid>
       </Grid>
 
       {!isBackendConfigured && (
@@ -153,7 +153,7 @@ export default function ExamAdminPage() {
         <EmptyState icon={<GroupsOutlinedIcon />} title="No attempts yet" body="Once students start this exam, their progress and marks appear here live." />
       ) : (
         <Paper variant="outlined" sx={{ borderRadius: 3, overflow: 'hidden' }}>
-          <Box sx={{ p: 1.5, borderBottom: `1px solid ${C.stone}` }}>
+          <Box sx={{ p: 1.5, borderBottom: `1px solid ${C.hairline}` }}>
             <TextField placeholder="Search student ID or name" value={q} onChange={(e) => setQ(e.target.value)} sx={{ maxWidth: 360 }}
               slotProps={{ input: { startAdornment: <InputAdornment position="start"><SearchRoundedIcon sx={{ color: C.inkMuted }} /></InputAdornment> } }} />
           </Box>
@@ -178,11 +178,11 @@ export default function ExamAdminPage() {
                   return (
                     <TableRow key={s.id} hover sx={{ cursor: 'pointer' }} onClick={() => setOpen(s)}>
                       <TableCell><Typography sx={{ fontFamily: FONT_MONO, fontWeight: 700, fontSize: '0.85rem' }}>{s.studentId}</Typography><Typography sx={{ fontSize: '0.8rem', color: C.inkSoft }}>{s.name}</Typography></TableCell>
-                      <TableCell><Chip size="small" label={s.status === 'submitted' ? (s.autoSubmitted ? 'Auto-submitted' : 'Submitted') : 'In progress'} sx={{ bgcolor: s.status === 'submitted' ? C.greenTint : C.amberTint, color: s.status === 'submitted' ? C.green : '#8A5A12' }} /></TableCell>
+                      <TableCell><Chip size="small" label={s.status === 'submitted' ? (s.autoSubmitted ? 'Auto-submitted' : 'Submitted') : 'In progress'} sx={{ bgcolor: s.status === 'submitted' ? C.greenTint : C.amberTint, color: s.status === 'submitted' ? C.green : C.amberInk }} /></TableCell>
                       <TableCell>{s.answered?.length ?? 0} / {questions.length}</TableCell>
                       <TableCell align="right" sx={{ fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{s.totalScore ?? '—'} <Box component="span" sx={{ color: C.inkMuted, fontWeight: 500 }}>/ {exam.totalMarks}</Box></TableCell>
                       <TableCell align="right">{s.totalScore === undefined ? '—' : `${pct}%`}</TableCell>
-                      <TableCell align="right" sx={{ color: flag ? C.terracotta : undefined, fontWeight: flag ? 800 : 400 }}>{s.telemetry?.tabSwitches ?? 0}</TableCell>
+                      <TableCell align="right" sx={{ color: flag ? C.red : undefined, fontWeight: flag ? 800 : 400 }}>{s.telemetry?.tabSwitches ?? 0}</TableCell>
                       <TableCell align="right">{s.telemetry?.pastes ?? 0}</TableCell>
                       <TableCell align="right"><Button size="small">Review</Button></TableCell>
                     </TableRow>
