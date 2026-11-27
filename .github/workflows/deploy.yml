@@ -1,0 +1,78 @@
+name: Test & deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Typecheck, unit tests & Firestore rules tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - name: TypeScript
+        run: npx tsc -b --noEmit
+      - name: Unit tests (roles, MCQ Excel parser, syntax / AI-likelihood / viva evaluators)
+        run: npm test
+      - name: apps-script/Code.gs is in sync with the shared evaluator
+        run: npm run build:gs && git diff --exit-code apps-script/Code.gs
+      - name: Firestore security-rules tests (emulator)
+        run: npx -y firebase-tools@13 emulators:exec --only firestore --project demo-rgukt-ongole-labs "node tests/firestore.rules.test.mjs"
+
+  deploy:
+    name: Build & publish
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      # Firebase web config + Apps Script URL: Settings > Secrets and variables > Actions > Variables (see SETUP.md)
+      VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
+      VITE_FIREBASE_AUTH_DOMAIN: ${{ vars.VITE_FIREBASE_AUTH_DOMAIN }}
+      VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
+      VITE_FIREBASE_STORAGE_BUCKET: ${{ vars.VITE_FIREBASE_STORAGE_BUCKET }}
+      VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ vars.VITE_FIREBASE_MESSAGING_SENDER_ID }}
+      VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
+      VITE_APPS_SCRIPT_URL: ${{ vars.VITE_APPS_SCRIPT_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Build
+        run: |
+          npm run build
+          touch dist/.nojekyll
+          # All app pages are hash routes (/#/...); unknown paths return to the home page.
+          printf '%s\n' '<!doctype html><meta charset="utf-8"><title>RGUKT Ongole Labs</title><script>var r=location.pathname.indexOf("/${{ github.event.repository.name }}/")===0?"/${{ github.event.repository.name }}/":"/";location.replace(r+location.search+location.hash)</script>' > dist/404.html
+          echo "Firebase configured: $([ -n "$VITE_FIREBASE_API_KEY" ] && echo yes || echo 'no (preview mode)')"
+          echo "Apps Script backend: $([ -n "$VITE_APPS_SCRIPT_URL" ] && echo yes || echo 'no (built-in analyzer)')"
+      - name: Publish to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+          force_orphan: true
+          cname: ${{ vars.CUSTOM_DOMAIN }}
+          commit_message: 'deploy: ${{ github.sha }}'
