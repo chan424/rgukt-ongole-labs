@@ -1,0 +1,209 @@
+rules_version = '2';
+
+// RGUKT Ongole Labs - Firestore security rules.
+//
+// Trust model
+//  * Only Google sign-in with a verified email is accepted.
+//  * Super admins: ncs@rguktong.ac.in, dataongole@gmail.com (see everything).
+//  * Students: [o|s|n|r] + 2-digit year + digits @rguktong.ac.in (e.g. o234747@rguktong.ac.in).
+//  * Faculty: every other @rguktong.ac.in address. All other domains are rejected.
+//  * The creator of an exam is its Exam Admin (exams/{id}.createdBy) - only they and super admins
+//    can edit it, read its answer keys, and read/grade its submissions.
+//  * Students NEVER read answer keys or rubrics (answerKeys/*) and can NEVER write marks.
+//    Marks are written by the Apps Script backend (service account, server-side) or the exam admin.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ------------------------------------------------------------ identity
+    function signedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function email() { return request.auth.token.email.lower(); }
+    function google() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+    function isSuper() { return google() && email() in ['ncs@rguktong.ac.in', 'dataongole@gmail.com']; }
+    function isCampus() { return google() && email().matches('^[a-z0-9._%+-]+@rguktong[.]ac[.]in$'); }
+    function isStudent() { return isCampus() && !isSuper() && email().matches('^[osnr][0-9]{2}[0-9]+@rguktong[.]ac[.]in$'); }
+    function isFaculty() { return isCampus() && !isSuper() && !isStudent(); }
+    function isStaff() { return isFaculty() || isSuper(); }
+    function allowed() { return isCampus() || isSuper(); }
+
+    function str(v, max) { return v is string && v.size() <= max; }
+    function nonEmpty(v, max) { return v is string && v.size() > 0 && v.size() <= max; }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+
+    // ------------------------------------------------------------ exams
+    function exam(examId) { return get(/databases/$(database)/documents/exams/$(examId)).data; }
+    function examAdmin(examId) {
+      return isSuper() || (isStaff() && exam(examId).createdBy == uid());
+    }
+    function isLive(e) {
+      return e.status == 'published'
+        && (e.startAt == null || request.time.toMillis() >= e.startAt)
+        && (e.endAt == null || request.time.toMillis() <= e.endAt);
+    }
+
+    // ------------------------------------------------------------ users
+    match /users/{userId} {
+      function roleOk(r) {
+        return (isSuper() && r == 'superadmin')
+          || (isStudent() && r == 'student')
+          || (isFaculty() && r == 'faculty');
+      }
+      function validUser(d) {
+        return d.keys().hasOnly(['uid', 'email', 'role', 'name', 'studentId', 'batch', 'photoURL', 'lastLoginAt', 'createdAt'])
+          && d.uid == userId && d.email == email() && roleOk(d.role) && str(d.name, 120);
+      }
+      allow read: if signedIn() && (userId == uid() || isSuper());
+      allow create: if allowed() && userId == uid() && validUser(request.resource.data);
+      allow update: if allowed() && userId == uid() && validUser(request.resource.data)
+        && request.resource.data.role == resource.data.role;
+      allow delete: if isSuper();
+    }
+
+    // ------------------------------------------------------------ faculty profiles
+    match /faculty/{userId} {
+      function validProfile(d) {
+        return d.keys().hasOnly(['uid', 'email', 'name', 'labs', 'sections', 'designation', 'manualUrl', 'manualName', 'onboarded', 'updatedAt', 'createdAt'])
+          && d.uid == userId && d.email == email()
+          && nonEmpty(d.name, 120) && str(d.labs, 400) && str(d.sections, 200) && str(d.designation, 120)
+          && str(d.manualUrl, 600) && str(d.manualName, 200) && d.onboarded is bool;
+      }
+      allow read: if allowed();
+      allow create, update: if isStaff() && userId == uid() && validProfile(request.resource.data);
+      allow delete: if isSuper();
+    }
+
+    // ------------------------------------------------------------ exams (public metadata)
+    match /exams/{examId} {
+      function validExam(d) {
+        return d.keys().hasOnly(['subject', 'lab', 'section', 'durationMinutes', 'instructions', 'status', 'startAt', 'endAt',
+                                 'oneAttempt', 'shuffleMcq', 'manualUrl', 'manualName', 'createdBy', 'createdByEmail', 'createdByName',
+                                 'mix', 'totalMarks', 'questionCount', 'createdAt', 'updatedAt'])
+          && nonEmpty(d.subject, 120) && nonEmpty(d.lab, 120) && str(d.section, 80) && str(d.instructions, 4000)
+          && d.durationMinutes is int && d.durationMinutes >= 1 && d.durationMinutes <= 600
+          && d.status in ['draft', 'published', 'closed']
+          && (d.startAt == null || d.startAt is int) && (d.endAt == null || d.endAt is int)
+          && d.oneAttempt is bool && d.shuffleMcq is bool
+          && str(d.manualUrl, 600) && str(d.manualName, 200) && str(d.createdByName, 120)
+          && d.totalMarks is number && d.questionCount is int;
+      }
+      // Anyone (even signed out) can see published/closed exams on the landing page.
+      allow read: if resource.data.status in ['published', 'closed']
+        || isSuper() || (isStaff() && resource.data.createdBy == uid());
+      allow create: if isStaff() && validExam(request.resource.data)
+        && request.resource.data.createdBy == uid()
+        && request.resource.data.createdByEmail == email();
+      allow update: if (isSuper() || (isStaff() && resource.data.createdBy == uid()))
+        && validExam(request.resource.data)
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.createdByEmail == resource.data.createdByEmail;
+      allow delete: if isSuper() || (isStaff() && resource.data.createdBy == uid());
+
+      // Student-visible prompts only. NO answers, rubrics, or model answers ever live here.
+      match /questions/{qId} {
+        function validQuestion(d) {
+          return d.keys().hasOnly(['type', 'order', 'prompt', 'marks', 'options', 'language', 'starterCode', 'maxSeconds'])
+            && d.type in ['mcq', 'code', 'theory', 'viva']
+            && nonEmpty(d.prompt, 6000) && d.marks is number && d.marks > 0 && d.marks <= 100 && d.order is number;
+        }
+        allow read: if examAdmin(examId)
+          || (allowed() && exam(examId).status in ['published', 'closed']
+              && exists(/databases/$(database)/documents/submissions/$(examId + '_' + uid())));
+        allow create, update: if examAdmin(examId) && validQuestion(request.resource.data);
+        allow delete: if examAdmin(examId);
+      }
+
+      // Protected answer keys / rubrics: exam admin + super admins only.
+      match /answerKeys/{qId} {
+        allow read, write: if examAdmin(examId);
+      }
+    }
+
+    // ------------------------------------------------------------ submissions
+    match /submissions/{sid} {
+      function own() { return signedIn() && resource.data.uid == uid(); }
+      function telemetryOk(n, o) {
+        return n.keys().hasOnly(['tabSwitches', 'blurs', 'pastes', 'fullscreenExits'])
+          && n.tabSwitches is int && n.blurs is int && n.pastes is int && n.fullscreenExits is int
+          && n.tabSwitches >= o.tabSwitches && n.blurs >= o.blurs && n.pastes >= o.pastes && n.fullscreenExits >= o.fullscreenExits;
+      }
+      allow read: if signedIn() && (resource.data.uid == uid() || resource.data.examOwner == uid() || isSuper());
+
+      // A student (or a faculty member test-driving) starts an attempt on a live exam.
+      allow create: if allowed()
+        && request.resource.data.keys().hasOnly(['examId', 'examOwner', 'uid', 'email', 'studentId', 'name', 'status', 'startedAt', 'telemetry', 'answered'])
+        && sid == request.resource.data.examId + '_' + uid()
+        && request.resource.data.uid == uid()
+        && request.resource.data.email == email()
+        && request.resource.data.status == 'in_progress'
+        && request.resource.data.startedAt == request.time
+        && request.resource.data.answered.size() == 0
+        && str(request.resource.data.name, 120) && str(request.resource.data.studentId, 40)
+        && telemetryOk(request.resource.data.telemetry, { 'tabSwitches': 0, 'blurs': 0, 'pastes': 0, 'fullscreenExits': 0 })
+        && isLive(exam(request.resource.data.examId))
+        && request.resource.data.examOwner == exam(request.resource.data.examId).createdBy;
+
+      // Student: only telemetry/answered list while in progress, and the final submit. Never marks.
+      allow update: if (own()
+          && resource.data.status == 'in_progress'
+          && changed().hasOnly(['status', 'submittedAt', 'telemetry', 'autoSubmitted', 'answered'])
+          && request.resource.data.status in ['in_progress', 'submitted']
+          && (request.resource.data.status == 'in_progress' || request.resource.data.submittedAt == request.time)
+          && telemetryOk(request.resource.data.telemetry, resource.data.telemetry)
+          && request.resource.data.answered is list && request.resource.data.answered.size() <= 300)
+        // Exam admin / super admin: marks, review, force-submit.
+        || ((resource.data.examOwner == uid() && isStaff()) || isSuper())
+          && changed().hasOnly(['scores', 'totalScore', 'maxScore', 'status', 'submittedAt', 'gradedAt', 'reviewedBy']);
+
+      allow delete: if signedIn() && (isSuper() || (isStaff() && resource.data.examOwner == uid()));
+
+      function sub() { return get(/databases/$(database)/documents/submissions/$(sid)).data; }
+      function ownSub() { return signedIn() && sub().uid == uid(); }
+      function adminOfSub() { return isSuper() || (isStaff() && sub().examOwner == uid()); }
+      function inTime(s) {
+        return s.status == 'in_progress'
+          && request.time < s.startedAt + duration.value(exam(s.examId).durationMinutes * 60 + 120, 's')
+          && (exam(s.examId).endAt == null || request.time.toMillis() <= exam(s.examId).endAt + 120000);
+      }
+      function validAnswer(d, qId) {
+        return d.keys().hasOnly(['qId', 'type', 'response', 'language', 'transcript', 'audioUrl', 'audioFileId', 'durationSec', 'telemetry', 'localAnalysis', 'submittedAt'])
+          && d.qId == qId && d.type in ['mcq', 'code', 'theory', 'viva']
+          && str(d.response, 30000) && d.submittedAt == request.time;
+      }
+
+      // Each answer: created by the student while the timer runs. Re-submission only if the exam
+      // admin switched off the one-attempt lock.
+      match /answers/{qId} {
+        allow read: if ownSub() || adminOfSub();
+        allow create: if ownSub() && inTime(sub()) && validAnswer(request.resource.data, qId)
+          && exists(/databases/$(database)/documents/exams/$(sub().examId)/questions/$(qId));
+        allow update: if ownSub() && inTime(sub()) && validAnswer(request.resource.data, qId)
+          && exam(sub().examId).oneAttempt == false;
+        allow delete: if adminOfSub();
+      }
+
+      // Grades: written by the backend (service account) or the exam admin. Read-only for students.
+      match /results/{qId} {
+        allow read: if ownSub() || adminOfSub();
+        allow write: if adminOfSub();
+      }
+    }
+
+    // ------------------------------------------------------------ audit log (append-only)
+    match /audit/{id} {
+      allow create: if allowed()
+        && request.resource.data.keys().hasOnly(['actor', 'action', 'target', 'detail', 'at'])
+        && request.resource.data.actor == email()
+        && request.resource.data.at == request.time
+        && str(request.resource.data.action, 80) && str(request.resource.data.target, 200) && str(request.resource.data.detail, 1000);
+      allow read: if isSuper();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
